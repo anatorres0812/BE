@@ -1,0 +1,18 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: valexpress-sqlserver
+    hostname: valexpress-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "ValExpress2026!Secure"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - valexpress_data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  valexpress_data:
+    name: valexpress_data
